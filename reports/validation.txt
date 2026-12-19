@@ -1,0 +1,8 @@
+=== Validation Report: /workspace/projects/aurel-trans/index.html ===
+Runtime note: node and python3 not installed in environment; validated with perl v5.38.2.
+File size: 59332 bytes
+[PASS] Extracted 1 inline <script> block (18488 bytes).
+[PASS] JS delimiters balanced: {126} (255) [35], final state=code.
+[PASS] Core HTML container tags balanced (html, head, body, main, section, form, script).
+[PASS] XSS fix verified: ticketResult uses textContent + replaceChildren (no raw innerHTML template), escapeHtml helper present.
+[PASS] Promo validation verified: promoRules (AURELHEMAT, SUMATERA35, SLEEPER40), validatePromo(), promoFeedback, and form submit rejection present.

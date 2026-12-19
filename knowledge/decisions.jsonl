@@ -1,0 +1,2 @@
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"Menggunakan ilustrasi bus CSS dan peta skematik SVG tanpa gambar eksternal agar index.html 100% portabel offline.","evidence":"index.html (.bus-art, .map-svg)"}
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"plans/plan.md tidak diubah sesuai aturan planner/executor.","evidence":"plans/plan.md"}

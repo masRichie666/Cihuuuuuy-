@@ -1,0 +1,2 @@
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"State seat map 2-2 dan ringkasan harga dihitung ulang secara sinkron setiap kali kursi dipilih, kode promo diubah, atau jadwal baru dibuka.","evidence":"index.html (renderSeatMap, updateSummary)"}
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"Notifikasi interaktif menggunakan helper showToast() dengan elemen aria-live polite yang otomatis hilang setelah 3.4 detik.","evidence":"index.html (showToast)"}

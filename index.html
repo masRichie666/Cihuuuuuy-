@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PO Bus Aurel Trans — Perjalanan Nyaman Antar Kota</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --primary: #0f294a;
+      --primary-2: #1b4b82;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe4f0;
+      --shadow: 0 12px 30px rgba(15, 41, 74, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .demo-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      color: #78350f;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-bottom: 1px solid #fcd34d;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 41, 74, 0.94);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #fbbf24);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #111827 !important;
+      font-weight: 700 !important;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.22), transparent 40%),
+                  linear-gradient(135deg, #0b1f3a 0%, #163d6e 55%, #1e5494 100%);
+      color: #fff;
+      padding: 68px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: #fbbf24;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #111827;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.4rem;
+      color: #fbbf24;
+    }
+
+    .hero-stat span {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* CSS Bus Illustration Card in Hero */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
+    }
+
+    .bus-art {
+      background: linear-gradient(180deg, #1d4ed8 0%, #0f294a 100%);
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .bus-windows {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .bus-win {
+      height: 36px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #bae6fd, #60a5fa);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .bus-stripe {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #fde68a, var(--accent));
+      margin-bottom: 12px;
+    }
+
+    .bus-wheels {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .wheel {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 5px solid #cbd5e1;
+    }
+
+    .hero-card-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-2);
+      background: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      color: var(--primary);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Search & Schedule */
+    .search-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .schedule-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .schedule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.04);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .schedule-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+    }
+
+    .route-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .route-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .class-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .class-Ekonomi { background: #e2e8f0; color: #334155; }
+    .class-Executive { background: #dbeafe; color: #1d4ed8; }
+    .class-Sleeper { background: #fef3c7; color: #b45309; }
+
+    .price-tag {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Booking Section / Modal */
+    .booking-panel {
+      display: none;
+      margin-top: 26px;
+      background: var(--surface);
+      border: 2px solid #93c5fd;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .booking-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 18px;
+    }
+
+    .seat-legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      display: inline-block;
+      border: 1px solid var(--border);
+    }
+
+    .dot-avail { background: #fff; border-color: #94a3b8; }
+    .dot-taken { background: #cbd5e1; border-color: #94a3b8; }
+    .dot-picked { background: var(--accent); border-color: var(--accent-dark); }
+
+    .bus-cabin {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      max-width: 340px;
+    }
+
+    .driver-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 2px dashed var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .seat-rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .seat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 24px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .aisle {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .seat-btn {
+      padding: 10px 4px;
+      border-radius: 9px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seat-btn:hover:not(:disabled) {
+      border-color: var(--primary-2);
+      transform: scale(1.04);
+    }
+
+    .seat-btn.taken {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      border-color: #94a3b8;
+    }
+
+    .seat-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent-dark);
+      color: #111827;
+    }
+
+    .summary-box {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    .ticket-result {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 20px;
+      color: #065f46;
+    }
+
+    .ticket-result.active {
+      display: block;
+    }
+
+    .booking-code {
+      display: inline-block;
+      background: #065f46;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.15rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.08em;
+      margin: 8px 0;
+    }
+
+    /* Fleet Gallery */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .fleet-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .fleet-visual {
+      padding: 26px 20px;
+      color: #fff;
+      text-align: center;
+      font-size: 3rem;
+    }
+
+    .fleet-ekonomi { background: linear-gradient(135deg, #334155, #475569); }
+    .fleet-exec { background: linear-gradient(135deg, #1d4ed8, #0f294a); }
+    .fleet-sleeper { background: linear-gradient(135deg, #b45309, #f59e0b); }
+
+    .fleet-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .facility-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .facility-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Tracking Simulation */
+    .tracking-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+    }
+
+    .map-card {
+      background: linear-gradient(135deg, #0f294a, #173a67);
+      border-radius: var(--radius);
+      padding: 22px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bus-dot {
+      transition: transform 0.8s linear;
+    }
+
+    .track-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .track-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.05);
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #047857;
+      background: #d1fae5;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Promo */
+    .promo-card {
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      border: 1px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .promo-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+    }
+
+    /* Testimonials Carousel */
+    .carousel-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Contact WA & Footer */
+    .wa-box {
+      background: linear-gradient(135deg, #064e3b, #059669);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      background: #0b192e;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 46px 0 28px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      display: grid;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #0f294a;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .booking-grid,
+      .tracking-grid,
+      .cards-3,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .schedule-card {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+      nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #0f294a;
+        padding: 16px 20px;
+        display: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      nav.open {
+        display: block;
+      }
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .filter-grid,
+      .schedule-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ℹ️ Catatan: Seluruh jadwal, tarif, rute, posisi bus, testimoni, dan nomor kontak pada situs ini adalah <strong>DATA DEMO / CONTOH</strong> untuk simulasi PO Bus Aurel Trans.
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#beranda" class="brand">
+        <span class="brand-badge">🚌</span>
+        <span>Aurel Trans</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#jadwal">Jadwal &amp; Tiket</a></li>
+          <li><a href="#armada">Armada</a></li>
+          <li><a href="#tracking">Tracking</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#jadwal" class="nav-cta">Pesan Tiket</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">✨ Layanan Antar Kota Jawa &amp; Sumatera • Data Demo</div>
+          <h1>Perjalanan Nyaman &amp; Tepat Waktu bersama <span>PO Bus Aurel Trans</span></h1>
+          <p>
+            Nikmati pengalaman perjalanan darat berkelas dengan armada Ekonomi, Executive, hingga Sleeper Bus.
+            Pesan kursi favorit Anda langsung secara online dalam hitungan detik.
+          </p>
+          <div class="hero-actions">
+            <a href="#jadwal" class="btn btn-primary">🎫 Pesan Tiket Sekarang</a>
+            <a href="#tracking" class="btn btn-outline">📍 Pantau Posisi Bus</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>12+ Rute</strong>
+              <span>Jawa &amp; Sumatera (Contoh)</span>
+            </div>
+            <div class="hero-stat">
+              <strong>3 Kelas</strong>
+              <span>Ekonomi, Executive, Sleeper</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Simulasi Dukungan Pelanggan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="bus-art">
+            <div class="bus-windows">
+              <div class="bus-win"></div>
+              <div class="bus-win"></div>
+              <div class="bus-win"></div>
+              <div class="bus-win"></div>
+              <div class="bus-win"></div>
+            </div>
+            <div class="bus-stripe"></div>
+            <div class="bus-wheels">
+              <div class="wheel"></div>
+              <div class="wheel"></div>
+            </div>
+          </div>
+          <div class="hero-card-meta">
+            <div class="hero-chip">❄️ Full AC &amp; WiFi</div>
+            <div class="hero-chip">🔌 USB Port Tiap Kursi</div>
+            <div class="hero-chip">🛏️ Sleeper &amp; Reclining</div>
+            <div class="hero-chip">🍪 Snack &amp; Selimut</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pencarian Jadwal & Booking -->
+    <section id="jadwal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Pencarian Jadwal</span>
+            <h2>Cari Rute &amp; Pesan Tiket Bus</h2>
+          </div>
+          <span class="demo-badge">⚠️ Data Demo / Contoh</span>
+        </div>
+
+        <div class="search-box">
+          <form id="searchForm" class="filter-grid">
+            <div class="field">
+              <label for="filterOrigin">Kota Asal</label>
+              <select id="filterOrigin">
+                <option value="">Semua Asal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterDest">Kota Tujuan</label>
+              <select id="filterDest">
+                <option value="">Semua Tujuan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterDate">Tanggal Berangkat</label>
+              <input type="date" id="filterDate" />
+            </div>
+            <div class="field">
+              <label for="filterClass">Kelas Bus</label>
+              <select id="filterClass">
+                <option value="">Semua Kelas</option>
+                <option value="Ekonomi">Ekonomi</option>
+                <option value="Executive">Executive</option>
+                <option value="Sleeper">Sleeper</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;">Cari</button>
+              <button type="button" id="resetFilterBtn" class="btn btn-dark">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <p id="scheduleCount" style="margin-bottom:12px; color:var(--muted); font-size:0.92rem;"></p>
+        <div id="scheduleList" class="schedule-list"></div>
+
+        <!-- Panel Booking & Seat Map -->
+        <div id="bookingPanel" class="booking-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="section-tag">Pilih Kursi &amp; Data Penumpang</span>
+              <h3 id="bookingRouteTitle" style="color:var(--primary);"></h3>
+              <p id="bookingRouteMeta" style="color:var(--muted); font-size:0.9rem;"></p>
+            </div>
+            <button type="button" id="closeBookingBtn" class="btn btn-dark">Tutup</button>
+          </div>
+
+          <div class="booking-grid">
+            <div>
+              <h4 style="margin-bottom:10px;">Denah Kursi (Layout 2-2)</h4>
+              <div class="seat-legend">
+                <span class="legend-item"><span class="dot dot-avail"></span> Tersedia</span>
+                <span class="legend-item"><span class="dot dot-taken"></span> Terisi</span>
+                <span class="legend-item"><span class="dot dot-picked"></span> Dipilih</span>
+              </div>
+              <div class="bus-cabin">
+                <div class="driver-row">
+                  <span>🚪 Pintu Depan</span>
+                  <span>🧑‍✈️ Pengemudi</span>
+                </div>
+                <div id="seatMap" class="seat-rows"></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom:12px;">Formulir Pemesanan</h4>
+              <form id="bookingForm" style="display:grid; gap:12px;">
+                <div class="field">
+                  <label for="passengerName">Nama Lengkap Penumpang</label>
+                  <input type="text" id="passengerName" placeholder="Contoh: Budi Santoso" required />
+                </div>
+                <div class="field">
+                  <label for="passengerPhone">Nomor HP / WhatsApp</label>
+                  <input type="tel" id="passengerPhone" placeholder="Contoh: 081234567890" required />
+                </div>
+                <div class="field">
+                  <label for="promoInput">Kode Promo (Opsional)</label>
+                  <input type="text" id="promoInput" placeholder="Masukkan kode promo, misal AURELHEMAT" />
+                  <small id="promoFeedback" style="font-size:0.82rem; min-height:1.1em; color:var(--muted);"></small>
+                </div>
+
+                <div class="summary-box">
+                  <div><strong>Kursi Dipilih:</strong> <span id="selectedSeatsText">Belum ada</span></div>
+                  <div><strong>Harga per Kursi:</strong> <span id="seatPriceText">Rp 0</span></div>
+                  <div><strong>Diskon Promo:</strong> <span id="discountText">Rp 0</span></div>
+                  <div style="font-size:1.1rem; margin-top:6px;">
+                    <strong>Total Bayar:</strong> <span id="totalPriceText" style="color:var(--primary);">Rp 0</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">✅ Konfirmasi Pemesanan</button>
+              </form>
+
+              <div id="ticketResult" class="ticket-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Armada -->
+    <section id="armada" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Galeri Armada</span>
+            <h2>Pilihan Kelas Bus Aurel Trans</h2>
+          </div>
+          <span class="demo-badge">Ilustrasi &amp; Fasilitas Contoh</span>
+        </div>
+
+        <div class="cards-3">
+          <article class="fleet-card">
+            <div class="fleet-visual fleet-ekonomi">🚌</div>
+            <div class="fleet-body">
+              <h3>Kelas Ekonomi</h3>
+              <p style="color:var(--muted); font-size:0.94rem;">
+                Solusi perjalanan hemat dengan kabin bersih, sirkulasi udara sejuk, dan bagasi luas.
+              </p>
+              <div class="facility-list">
+                <span class="facility-chip">❄️ AC</span>
+                <span class="facility-chip">💺 Reclining Seat</span>
+                <span class="facility-chip">🔌 USB Port</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="fleet-card">
+            <div class="fleet-visual fleet-exec">🚍</div>
+            <div class="fleet-body">
+              <h3>Kelas Executive</h3>
+              <p style="color:var(--muted); font-size:0.94rem;">
+                Kenyamanan ekstra untuk perjalanan jauh dengan legroom lega, WiFi, serta paket snack.
+              </p>
+              <div class="facility-list">
+                <span class="facility-chip">❄️ AC</span>
+                <span class="facility-chip">📶 WiFi</span>
+                <span class="facility-chip">🔌 USB Port</span>
+                <span class="facility-chip">💺 Reclining</span>
+                <span class="facility-chip">🍪 Snack</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="fleet-card">
+            <div class="fleet-visual fleet-sleeper">🛌</div>
+            <div class="fleet-body">
+              <h3>Kelas Sleeper</h3>
+              <p style="color:var(--muted); font-size:0.94rem;">
+                Kabin privat bergaya kapsul dengan kursi rebah penuh, selimut hangat, dan hiburan personal.
+              </p>
+              <div class="facility-list">
+                <span class="facility-chip">❄️ AC</span>
+                <span class="facility-chip">📶 WiFi</span>
+                <span class="facility-chip">🔌 USB Port</span>
+                <span class="facility-chip">🛏️ Reclining Full</span>
+                <span class="facility-chip">🧣 Selimut</span>
+                <span class="facility-chip">🍪 Snack</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracking Simulasi -->
+    <section id="tracking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Tracking Simulasi</span>
+            <h2>Pantau Pergerakan Armada (Simulasi)</h2>
+          </div>
+          <span class="demo-badge">🛰️ Simulasi Posisi &amp; ETA Demo</span>
+        </div>
+
+        <div class="tracking-grid">
+          <div class="map-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong>Peta Skematik Koridor Sumatera – Jawa</strong>
+              <span style="font-size:0.82rem; color:#fde68a;">Update otomatis setiap 2,5 detik</span>
+            </div>
+            <svg class="map-svg" viewBox="0 0 640 280" role="img" aria-label="Peta simulasi rute bus Aurel Trans">
+              <path d="M 55 80 Q 170 95 250 145 T 430 175 T 585 205" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="6" stroke-dasharray="10 8" />
+              <circle cx="55" cy="80" r="7" fill="#fbbf24" />
+              <text x="42" y="62" fill="#fff" font-size="12" font-weight="700">Medan</text>
+              <circle cx="175" cy="110" r="7" fill="#fbbf24" />
+              <text x="148" y="94" fill="#fff" font-size="12" font-weight="700">Palembang</text>
+              <circle cx="290" cy="155" r="7" fill="#fbbf24" />
+              <text x="268" y="138" fill="#fff" font-size="12" font-weight="700">Jakarta</text>
+              <circle cx="430" cy="175" r="7" fill="#fbbf24" />
+              <text x="405" y="158" fill="#fff" font-size="12" font-weight="700">Semarang</text>
+              <circle cx="585" cy="205" r="7" fill="#fbbf24" />
+              <text x="545" y="188" fill="#fff" font-size="12" font-weight="700">Surabaya</text>
+
+              <g id="simBus1" class="bus-dot">
+                <circle cx="0" cy="0" r="12" fill="#10b981" stroke="#fff" stroke-width="2" />
+                <text x="0" y="4" text-anchor="middle" font-size="12">🚌</text>
+              </g>
+              <g id="simBus2" class="bus-dot">
+                <circle cx="0" cy="0" r="12" fill="#f59e0b" stroke="#fff" stroke-width="2" />
+                <text x="0" y="4" text-anchor="middle" font-size="12">🚌</text>
+              </g>
+              <g id="simBus3" class="bus-dot">
+                <circle cx="0" cy="0" r="12" fill="#38bdf8" stroke="#fff" stroke-width="2" />
+                <text x="0" y="4" text-anchor="middle" font-size="12">🚌</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="trackList" class="track-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo -->
+    <section id="promo" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Penawaran Spesial</span>
+            <h2>Kode Promo Perjalanan</h2>
+          </div>
+          <span class="demo-badge">Klik Salin untuk Pakai</span>
+        </div>
+
+        <div class="cards-3">
+          <div class="promo-card">
+            <div>
+              <h3>Diskon Awal Pekan</h3>
+              <p style="color:var(--muted); font-size:0.92rem;">Potongan langsung Rp 25.000 untuk semua rute Executive &amp; Sleeper (contoh).</p>
+              <p style="color:var(--primary); font-size:0.8rem; margin-top:6px; font-weight:600;">Syarat: Kelas Executive atau Sleeper (semua rute).</p>
+            </div>
+            <div class="promo-code-row">
+              <span>AURELHEMAT</span>
+              <button type="button" class="btn btn-primary copy-promo" data-code="AURELHEMAT" style="padding:6px 12px; font-size:0.82rem;">Salin</button>
+            </div>
+          </div>
+
+          <div class="promo-card">
+            <div>
+              <h3>Promo Lintas Sumatera</h3>
+              <p style="color:var(--muted); font-size:0.92rem;">Hemat Rp 35.000 untuk rute keberangkatan Jakarta – Palembang / Padang (contoh).</p>
+              <p style="color:var(--primary); font-size:0.8rem; margin-top:6px; font-weight:600;">Syarat: Rute Jakarta ↔ Palembang atau Jakarta ↔ Padang.</p>
+            </div>
+            <div class="promo-code-row">
+              <span>SUMATERA35</span>
+              <button type="button" class="btn btn-primary copy-promo" data-code="SUMATERA35" style="padding:6px 12px; font-size:0.82rem;">Salin</button>
+            </div>
+          </div>
+
+          <div class="promo-card">
+            <div>
+              <h3>Sleeper Nyaman</h3>
+              <p style="color:var(--muted); font-size:0.92rem;">Potongan Rp 40.000 khusus kelas Sleeper rute Jawa (contoh).</p>
+              <p style="color:var(--primary); font-size:0.8rem; margin-top:6px; font-weight:600;">Syarat: Kelas Sleeper dan rute antar-kota di Jawa.</p>
+            </div>
+            <div class="promo-code-row">
+              <span>SLEEPER40</span>
+              <button type="button" class="btn btn-primary copy-promo" data-code="SLEEPER40" style="padding:6px 12px; font-size:0.82rem;">Salin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Carousel -->
+    <section id="testimoni">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Testimoni Pelanggan</span>
+            <h2>Kata Mereka Tentang Aurel Trans</h2>
+          </div>
+          <span class="demo-badge">Ulasan Contoh</span>
+        </div>
+
+        <div class="carousel-wrap">
+          <p id="testimonialQuote" style="font-size:1.12rem; font-weight:500; color:var(--primary); margin-bottom:14px;"></p>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong id="testimonialAuthor"></strong>
+              <div id="testimonialRoute" style="font-size:0.88rem; color:var(--muted);"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" id="prevTesti" class="btn btn-dark" style="padding:8px 14px;">◀ Sebelumnya</button>
+              <button type="button" id="nextTesti" class="btn btn-primary" style="padding:8px 14px;">Berikutnya ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Bantuan</span>
+            <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">Bagaimana cara memesan tiket PO Bus Aurel Trans? <span>+</span></button>
+            <div class="faq-a">Pilih rute pada bagian Pencarian Jadwal, klik "Pilih Kursi", tentukan kursi pada denah 2-2, isi data penumpang, lalu tekan Konfirmasi Pemesanan untuk mendapatkan kode booking.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Apakah data jadwal dan harga di halaman ini bersifat resmi? <span>+</span></button>
+            <div class="faq-a">Tidak. Seluruh jadwal, harga, posisi bus, dan nomor WhatsApp pada halaman ini adalah data demo/contoh untuk simulasi antarmuka pemesanan.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Fasilitas apa saja yang tersedia di kelas Executive dan Sleeper? <span>+</span></button>
+            <div class="faq-a">Kelas Executive dilengkapi AC, WiFi, USB port, reclining seat, dan snack. Kelas Sleeper menambah fasilitas kursi rebah penuh serta selimut.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">Bagaimana cara menggunakan kode promo? <span>+</span></button>
+            <div class="faq-a">Klik tombol Salin pada kartu promo, lalu tempelkan kode tersebut ke kolom Kode Promo di formulir pemesanan sebelum konfirmasi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak WhatsApp -->
+    <section id="kontak">
+      <div class="container">
+        <div class="wa-box">
+          <div>
+            <span class="demo-badge" style="margin-bottom:10px;">Nomor Contoh: 6281234567890</span>
+            <h2 style="margin-bottom:6px;">Butuh Bantuan Pemesanan Rombongan atau Jadwal?</h2>
+            <p style="opacity:0.9;">Hubungi layanan pelanggan PO Bus Aurel Trans melalui WhatsApp (tautan contoh).</p>
+          </div>
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Aurel%20Trans%2C%20saya%20ingin%20bertanya%20jadwal%20bus%20(contoh)."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            💬 Chat WhatsApp (Contoh)
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="color:#fff; margin-bottom:8px;">🚌 PO Bus Aurel Trans</h3>
+          <p style="font-size:0.9rem;">
+            Operator transportasi bus antar kota antar provinsi (AKAP) rute Jawa &amp; Sumatera.
+            Situs ini merupakan prototipe interaktif dengan data demo/contoh.
+          </p>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:8px;">Navigasi</h4>
+          <ul style="list-style:none; display:grid; gap:6px; font-size:0.9rem;">
+            <li><a href="#jadwal">Pencarian Jadwal</a></li>
+            <li><a href="#armada">Galeri Armada</a></li>
+            <li><a href="#tracking">Tracking Simulasi</a></li>
+            <li><a href="#promo">Promo &amp; Diskon</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:#fff; margin-bottom:8px;">Kontak Contoh</h4>
+          <p style="font-size:0.9rem;">WhatsApp: +62 812-3456-7890 (Contoh)</p>
+          <p style="font-size:0.9rem;">Pool Pusat: Jl. Raya Transportasi No. 88 (Contoh)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PO Bus Aurel Trans — Demo Interaktif Statis</span>
+        <span>Semua rute, tarif &amp; kontak adalah data contoh</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const today = new Date().toISOString().split("T")[0];
+
+      // Data demo minimal 12 jadwal (Jawa & Sumatera)
+      const schedules = [
+        { id: "AT01", origin: "Jakarta", dest: "Bandung", date: today, depart: "07:00", arrive: "10:15", cls: "Ekonomi", price: 110000, taken: ["1A", "1B", "3C", "4D"] },
+        { id: "AT02", origin: "Jakarta", dest: "Semarang", date: today, depart: "08:30", arrive: "15:30", cls: "Executive", price: 245000, taken: ["2A", "2B", "5C"] },
+        { id: "AT03", origin: "Jakarta", dest: "Yogyakarta", date: today, depart: "19:00", arrive: "04:30", cls: "Sleeper", price: 390000, taken: ["1C", "2D", "4A", "4B"] },
+        { id: "AT04", origin: "Jakarta", dest: "Surabaya", date: today, depart: "18:00", arrive: "05:45", cls: "Sleeper", price: 460000, taken: ["1A", "3A", "3B", "6D"] },
+        { id: "AT05", origin: "Bandung", dest: "Yogyakarta", date: today, depart: "09:00", arrive: "17:30", cls: "Executive", price: 260000, taken: ["2C", "4C"] },
+        { id: "AT06", origin: "Semarang", dest: "Surabaya", date: today, depart: "13:00", arrive: "18:00", cls: "Ekonomi", price: 165000, taken: ["1D", "5A", "5B"] },
+        { id: "AT07", origin: "Jakarta", dest: "Palembang", date: today, depart: "16:30", arrive: "04:00", cls: "Executive", price: 340000, taken: ["1B", "2A", "3D"] },
+        { id: "AT08", origin: "Jakarta", dest: "Bandar Lampung", date: today, depart: "08:00", arrive: "14:30", cls: "Ekonomi", price: 195000, taken: ["2B", "4D"] },
+        { id: "AT09", origin: "Palembang", dest: "Medan", date: today, depart: "17:00", arrive: "13:00", cls: "Executive", price: 480000, taken: ["1A", "2C", "6A"] },
+        { id: "AT10", origin: "Padang", dest: "Jakarta", date: today, depart: "14:00", arrive: "16:00", cls: "Sleeper", price: 620000, taken: ["1C", "1D", "3B"] },
+        { id: "AT11", origin: "Surabaya", dest: "Malang", date: today, depart: "10:30", arrive: "12:30", cls: "Ekonomi", price: 75000, taken: ["2D", "5D"] },
+        { id: "AT12", origin: "Medan", dest: "Pekanbaru", date: today, depart: "20:00", arrive: "07:30", cls: "Executive", price: 310000, taken: ["3C", "4A", "6B"] },
+        { id: "AT13", origin: "Yogyakarta", dest: "Jakarta", date: today, depart: "19:30", arrive: "05:00", cls: "Sleeper", price: 395000, taken: ["2A", "5C"] }
+      ];
+
+      const javaCities = new Set(["Jakarta", "Bandung", "Semarang", "Yogyakarta", "Surabaya", "Malang"]);
+
+      const promoRules = {
+        AURELHEMAT: {
+          amount: 25000,
+          requirement: "Hanya berlaku untuk kelas Executive atau Sleeper.",
+          validate: (s) => s.cls === "Executive" || s.cls === "Sleeper"
+        },
+        SUMATERA35: {
+          amount: 35000,
+          requirement: "Hanya berlaku untuk rute Jakarta ↔ Palembang atau Jakarta ↔ Padang.",
+          validate: (s) =>
+            (s.origin === "Jakarta" && (s.dest === "Palembang" || s.dest === "Padang")) ||
+            ((s.origin === "Palembang" || s.origin === "Padang") && s.dest === "Jakarta")
+        },
+        SLEEPER40: {
+          amount: 40000,
+          requirement: "Khusus kelas Sleeper pada rute antar-kota di Jawa.",
+          validate: (s) => s.cls === "Sleeper" && javaCities.has(s.origin) && javaCities.has(s.dest)
+        }
+      };
+
+      const testimonials = [
+        { quote: "Kursi Sleeper rute Jakarta–Surabaya sangat nyaman, selimut bersih dan USB port berfungsi baik.", author: "Rina Wulandari (Contoh)", route: "Penumpang Jakarta → Surabaya" },
+        { quote: "Berangkat tepat waktu dari Palembang, proses pilih kursi di website cepat dan jelas.", author: "Andi Pratama (Contoh)", route: "Penumpang Palembang → Medan" },
+        { quote: "Kelas Executive ke Yogyakarta lega banget, ada snack dan WiFi stabil sepanjang tol.", author: "Dewi Anggraini (Contoh)", route: "Penumpang Bandung → Yogyakarta" }
+      ];
+
+      const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+      const escapeHtml = (str) =>
+        String(str).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[ch]));
+
+      const toastContainer = document.getElementById("toastContainer");
+      function showToast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        toastContainer.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+
+      // Mobile menu
+      const menuToggle = document.getElementById("menuToggle");
+      const mainNav = document.getElementById("mainNav");
+      menuToggle.addEventListener("click", () => mainNav.classList.toggle("open"));
+      mainNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mainNav.classList.remove("open"));
+      });
+
+      // Populate filter dropdowns
+      const originSel = document.getElementById("filterOrigin");
+      const destSel = document.getElementById("filterDest");
+      const dateInput = document.getElementById("filterDate");
+      const classSel = document.getElementById("filterClass");
+      dateInput.value = today;
+
+      const origins = [...new Set(schedules.map((s) => s.origin))].sort();
+      const dests = [...new Set(schedules.map((s) => s.dest))].sort();
+      origins.forEach((c) => originSel.insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`));
+      dests.forEach((c) => destSel.insertAdjacentHTML("beforeend", `<option value="${c}">${c}</option>`));
+
+      const scheduleList = document.getElementById("scheduleList");
+      const scheduleCount = document.getElementById("scheduleCount");
+
+      let activeSchedule = null;
+      let selectedSeats = [];
+
+      function renderSchedules() {
+        const o = originSel.value;
+        const d = destSel.value;
+        const dt = dateInput.value;
+        const cls = classSel.value;
+
+        const filtered = schedules.filter((s) =>
+          (!o || s.origin === o) &&
+          (!d || s.dest === d) &&
+          (!dt || s.date === dt) &&
+          (!cls || s.cls === cls)
+        );
+
+        scheduleCount.textContent = `Menampilkan ${filtered.length} jadwal perjalanan (Data Demo/Contoh)`;
+
+        if (!filtered.length) {
+          scheduleList.innerHTML = `<div class="schedule-card"><div><strong>Tidak ada jadwal yang cocok.</strong><div class="route-sub">Coba ubah filter atau tekan Reset untuk melihat semua 13 rute contoh.</div></div></div>`;
+          return;
+        }
+
+        scheduleList.innerHTML = filtered.map((s) => `
+          <div class="schedule-card">
+            <div>
+              <div class="route-title">${s.origin} → ${s.dest}</div>
+              <div class="route-sub">Berangkat ${s.depart} • Tiba ${s.arrive} • Kode ${s.id}</div>
+            </div>
+            <div>
+              <span class="class-pill class-${s.cls}">${s.cls}</span>
+              <div class="route-sub" style="margin-top:4px;">Sisa ${24 - s.taken.length} kursi</div>
+            </div>
+            <div>
+              <div class="price-tag">${formatRp(s.price)}</div>
+              <div class="route-sub">per kursi (contoh)</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary pick-schedule" data-id="${s.id}">Pilih Kursi</button>
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".pick-schedule").forEach((btn) => {
+          btn.addEventListener("click", () => openBooking(btn.dataset.id));
+        });
+      }
+
+      document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderSchedules();
+        showToast("Filter jadwal diperbarui.");
+      });
+
+      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+        originSel.value = "";
+        destSel.value = "";
+        dateInput.value = today;
+        classSel.value = "";
+        renderSchedules();
+        showToast("Filter direset.");
+      });
+
+      // Booking & Seat Map (2-2 layout, 6 rows = 24 seats)
+      const bookingPanel = document.getElementById("bookingPanel");
+      const seatMap = document.getElementById("seatMap");
+      const promoInput = document.getElementById("promoInput");
+      const promoFeedback = document.getElementById("promoFeedback");
+      const ticketResult = document.getElementById("ticketResult");
+
+      function validatePromo(code, schedule) {
+        if (!code) return { valid: true, amount: 0, message: "" };
+        const rule = promoRules[code];
+        if (!rule) {
+          return { valid: false, amount: 0, message: `Kode promo "${code}" tidak dikenal.` };
+        }
+        if (!rule.validate(schedule)) {
+          return { valid: false, amount: 0, message: `Kode ${code} ditolak: ${rule.requirement}` };
+        }
+        return { valid: true, amount: rule.amount, message: `Promo ${code} aktif (-${formatRp(rule.amount)}).` };
+      }
+
+      function updateSummary() {
+        if (!activeSchedule) return;
+        const count = selectedSeats.length;
+        const subtotal = count * activeSchedule.price;
+        const code = promoInput.value.trim().toUpperCase();
+        const promoStatus = validatePromo(code, activeSchedule);
+        const discount = count > 0 && promoStatus.valid ? Math.min(promoStatus.amount, subtotal) : 0;
+        const total = Math.max(0, subtotal - discount);
+
+        promoFeedback.textContent = promoStatus.message;
+        promoFeedback.style.color = !code ? "var(--muted)" : (promoStatus.valid ? "#15803d" : "#b91c1c");
+
+        document.getElementById("selectedSeatsText").textContent = count ? selectedSeats.join(", ") : "Belum ada";
+        document.getElementById("seatPriceText").textContent = formatRp(activeSchedule.price);
+        document.getElementById("discountText").textContent = discount ? `- ${formatRp(discount)}` : "Rp 0";
+        document.getElementById("totalPriceText").textContent = formatRp(total);
+      }
+
+      function renderSeatMap() {
+        const cols = ["A", "B", "C", "D"];
+        let html = "";
+        for (let r = 1; r <= 6; r++) {
+          const seatIds = cols.map((c) => `${r}${c}`);
+          const makeBtn = (id) => {
+            const isTaken = activeSchedule.taken.includes(id);
+            const isSelected = selectedSeats.includes(id);
+            const cls = isTaken ? "taken" : (isSelected ? "selected" : "");
+            return `<button type="button" class="seat-btn ${cls}" data-seat="${id}" ${isTaken ? "disabled" : ""}>${id}</button>`;
+          };
+          html += `
+            <div class="seat-row">
+              ${makeBtn(seatIds[0])}
+              ${makeBtn(seatIds[1])}
+              <span class="aisle">${r}</span>
+              ${makeBtn(seatIds[2])}
+              ${makeBtn(seatIds[3])}
+            </div>
+          `;
+        }
+        seatMap.innerHTML = html;
+
+        seatMap.querySelectorAll(".seat-btn:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.seat;
+            if (selectedSeats.includes(id)) {
+              selectedSeats = selectedSeats.filter((s) => s !== id);
+            } else {
+              selectedSeats.push(id);
+            }
+            renderSeatMap();
+            updateSummary();
+          });
+        });
+      }
+
+      function openBooking(id) {
+        activeSchedule = schedules.find((s) => s.id === id);
+        if (!activeSchedule) return;
+        selectedSeats = [];
+        ticketResult.classList.remove("active");
+        ticketResult.innerHTML = "";
+        document.getElementById("bookingRouteTitle").textContent = `${activeSchedule.origin} → ${activeSchedule.dest} (${activeSchedule.cls})`;
+        document.getElementById("bookingRouteMeta").textContent = `Kode ${activeSchedule.id} • Tanggal ${activeSchedule.date} • Berangkat ${activeSchedule.depart}`;
+        bookingPanel.classList.add("active");
+        renderSeatMap();
+        updateSummary();
+        bookingPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      document.getElementById("closeBookingBtn").addEventListener("click", () => {
+        bookingPanel.classList.remove("active");
+      });
+
+      promoInput.addEventListener("input", updateSummary);
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!activeSchedule) return;
+        if (!selectedSeats.length) {
+          showToast("Silakan pilih minimal 1 kursi terlebih dahulu.");
+          return;
+        }
+        const promoCode = promoInput.value.trim().toUpperCase();
+        const promoStatus = validatePromo(promoCode, activeSchedule);
+        if (!promoStatus.valid) {
+          showToast(promoStatus.message);
+          promoInput.focus();
+          return;
+        }
+        const name = document.getElementById("passengerName").value.trim();
+        const phone = document.getElementById("passengerPhone").value.trim();
+        const code = "AT-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+        const totalText = document.getElementById("totalPriceText").textContent;
+
+        activeSchedule.taken.push(...selectedSeats);
+        const bookedSeats = [...selectedSeats];
+        selectedSeats = [];
+        renderSeatMap();
+        updateSummary();
+        renderSchedules();
+
+        const titleEl = document.createElement("strong");
+        titleEl.textContent = "🎉 Pemesanan Simulasi Berhasil!";
+
+        const labelEl = document.createElement("div");
+        labelEl.textContent = "Kode Booking Acak:";
+
+        const codeEl = document.createElement("div");
+        codeEl.className = "booking-code";
+        codeEl.textContent = code;
+
+        const passengerEl = document.createElement("div");
+        const passengerLabel = document.createElement("strong");
+        passengerLabel.textContent = "Penumpang:";
+        passengerEl.append(passengerLabel, ` ${name} (${phone})`);
+
+        const routeEl = document.createElement("div");
+        const routeLabel = document.createElement("strong");
+        routeLabel.textContent = "Rute:";
+        routeEl.append(routeLabel, ` ${activeSchedule.origin} → ${activeSchedule.dest} (${activeSchedule.cls})`);
+
+        const seatTotalEl = document.createElement("div");
+        const seatLabel = document.createElement("strong");
+        seatLabel.textContent = "Kursi:";
+        const totalLabel = document.createElement("strong");
+        totalLabel.textContent = "Total:";
+        seatTotalEl.append(seatLabel, ` ${bookedSeats.join(", ")} • `, totalLabel, ` ${totalText}`);
+
+        ticketResult.replaceChildren(titleEl, labelEl, codeEl, passengerEl, routeEl, seatTotalEl);
+        ticketResult.classList.add("active");
+        showToast(`Booking ${code} berhasil dibuat!`);
+      });
+
+      // Tracking Simulation
+      const waypoints = [
+        { x: 55, y: 80 },
+        { x: 175, y: 110 },
+        { x: 290, y: 155 },
+        { x: 430, y: 175 },
+        { x: 585, y: 205 }
+      ];
+
+      const trackedBuses = [
+        { elId: "simBus1", code: "AT-101 Executive", route: "Jakarta → Semarang", progress: 0.52, speed: 0.04, status: "Tol Cipali KM 142" },
+        { elId: "simBus2", code: "AT-204 Sleeper", route: "Medan → Palembang", progress: 0.18, speed: 0.03, status: "Lintas Timur Sumatera" },
+        { elId: "simBus3", code: "AT-309 Ekonomi", route: "Semarang → Surabaya", progress: 0.78, speed: 0.035, status: "Tol Trans Jawa" }
+      ];
+
+      function interpolatePoint(t) {
+        const scaled = t * (waypoints.length - 1);
+        const idx = Math.min(waypoints.length - 2, Math.floor(scaled));
+        const frac = scaled - idx;
+        const a = waypoints[idx];
+        const b = waypoints[idx + 1];
+        return { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+      }
+
+      const trackList = document.getElementById("trackList");
+      function updateTracking() {
+        trackedBuses.forEach((bus) => {
+          bus.progress = (bus.progress + bus.speed) % 1;
+          const pt = interpolatePoint(bus.progress);
+          const g = document.getElementById(bus.elId);
+          g.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        });
+
+        trackList.innerHTML = trackedBuses.map((bus) => {
+          const etaMin = Math.max(15, Math.round((1 - bus.progress) * 240));
+          return `
+            <div class="track-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <strong>${bus.code}</strong>
+                <span class="status-live">● Bergerak</span>
+              </div>
+              <div style="font-size:0.88rem; color:var(--muted);">${bus.route} • ${bus.status}</div>
+              <div style="font-size:0.86rem; font-weight:700; color:var(--primary); margin-top:4px;">
+                Estimasi Tiba (ETA): ~${etaMin} menit (Simulasi)
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      updateTracking();
+      setInterval(updateTracking, 2500);
+
+      // Promo Copy
+      document.querySelectorAll(".copy-promo").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.dataset.code;
+          try {
+            await navigator.clipboard.writeText(code);
+          } catch (_) {}
+          promoInput.value = code;
+          updateSummary();
+          showToast(`Kode promo ${code} disalin & siap dipakai!`);
+        });
+      });
+
+      // Testimonials Carousel
+      let testiIdx = 0;
+      function renderTesti() {
+        const t = testimonials[testiIdx];
+        document.getElementById("testimonialQuote").textContent = `“${t.quote}”`;
+        document.getElementById("testimonialAuthor").textContent = t.author;
+        document.getElementById("testimonialRoute").textContent = t.route;
+      }
+
+      document.getElementById("prevTesti").addEventListener("click", () => {
+        testiIdx = (testiIdx - 1 + testimonials.length) % testimonials.length;
+        renderTesti();
+      });
+
+      document.getElementById("nextTesti").addEventListener("click", () => {
+        testiIdx = (testiIdx + 1) % testimonials.length;
+        renderTesti();
+      });
+
+      renderTesti();
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.classList.toggle("open");
+        });
+      });
+
+      renderSchedules();
+    })();
+  </script>
+</body>
+</html>

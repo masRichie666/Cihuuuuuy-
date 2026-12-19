@@ -1,0 +1,1 @@
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"Clipboard API navigator.clipboard.writeText dibungkus try/catch agar salin kode promo tetap mengisi input promo dan memunculkan toast pada konteks file://.","evidence":"index.html (copy-promo handler)"}

@@ -1,0 +1,3 @@
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"Website PO Bus Aurel Trans dibangun dalam satu file statis index.html dengan HTML+CSS+JS inline tanpa build dan tanpa CDN eksternal.","evidence":"index.html"}
+{"ts":"2026-12-19T12:56:00Z","worker":"W2","text":"Data jadwal demo berisi 13 rute contoh antar kota Jawa dan Sumatera serta ditandai jelas sebagai data demo/contoh.","evidence":"index.html (schedules array)"}
+{"ts":"2026-12-19T13:00:00Z","worker":"W2","text":"Fixed W3 audit findings in index.html: replaced raw ticketResult.innerHTML interpolation with DOM textContent/replaceChildren (+ escapeHtml helper) and enforced promoRules/validatePromo eligibility with #promoFeedback and submit rejection.","evidence":"reports/validation.txt"}
